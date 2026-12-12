@@ -3,7 +3,7 @@
   Visitors can ask about anything written here, so never add passwords, client names,
   client contacts or prices (pricing is deliberately handled by the team).
   Sources: 2026 MPP deck, 26Q4 product sheet, MPP Monthly Call Agenda 2027, team input (Dec 2026),
-  and past client emails 2022-2024 (process facts only, anonymised).
+  past client emails 2022-2024 and the 2607 MPP Handbook / process documents (public-safe facts only).
 -->
 
 # About MPP
@@ -19,6 +19,10 @@ What MPP helps with:
 - Energise internal conversations about ESR management, including with senior management.
 - Benchmark your own sector- or topic-specific E&S risk policies and disclosures against peers, with transparent Excel-based comparisons.
 
+MPP started in September 2019, when six banks pooled resources for a coordinated analysis of peers' ESR policies; more institutions joined since.
+
+MPP analyses only publicly available documents: the policies, frameworks and reports that the institutions publish on their websites. Banks often have more detailed internal versions; those are not part of MPP.
+
 MPP looks at how institutions handle sensitive areas such as oil and gas or human rights, and also at how they disclose climate commitments, respond to nature-related risks, and address concerns such as greenwashing.
 
 # The 20 financial institutions analysed
@@ -31,9 +35,9 @@ Bank of America, Barclays, BBVA, BNP Paribas, Citi, Crédit Agricole, Deutsche B
 
 MPP analyses 20 types of ESR policies and frameworks, plus climate and nature/biodiversity disclosures.
 
-Sectors: oil and gas; coal; metals and mining; agriculture; forestry; fisheries and aquaculture; animal rights/testing; transport; infrastructure; utilities; defense; chemicals; tobacco; cannabis.
+Sectors: oil and gas; coal; metals and mining; agriculture; forestry; fisheries and aquaculture; animal rights/testing; transport; infrastructure; utilities (including nuclear, hydropower and renewables); defense; chemicals; tobacco; cannabis.
 
-Cross-sectoral topics: environmental and social risk (ESR) due diligence; climate change; water; nature/biodiversity; human rights; Indigenous Peoples.
+Cross-sectoral topics: environmental and social risk (ESR) due diligence and governance; climate change; water; nature/biodiversity; human rights; Indigenous Peoples. Greenwashing is also covered.
 
 # What subscribers get
 
@@ -59,11 +63,16 @@ On the platform:
   - a PowerPoint presenting the findings with charts, and a PDF version of it
   - the "MPP Tracker" for that topic: a pre-screening document with the latest policy updates, regulatory developments, major news and key events, organised by month, so you can quickly see whether a topic you follow has changed.
   Everything can be downloaded at any time.
+  How often: the MPP Trackers are updated every month before the call; the Excel analyses are updated about four times a year, and each topic is fully refreshed when it is presented in a monthly call. In the Excel files, changes in an institution's policy are highlighted and summarised in a change log, and significant changes are marked with an asterisk (*) in the summary matrix.
 - The "MPP Tracker Calendar & Monthly Call Agenda" folder holds the call agenda, the MPP Tracker Calendar (which sectors/topics had updates in which month), and the slides and recordings of previous calls and guest speakers.
 
 # Monthly calls: schedule
 
-The calls take place January to November, always on the last Wednesday of the month, from 14:00 to 15:00 CET/CEST, online via Microsoft Teams. Subscribers receive the Microsoft Teams invitations for the whole year's calls each January; new users are added to the invitations when they get access. On request, one or two calls per year can be set up at a time that suits Asia-Pacific time zones.
+The calls take place January to November, always on the last Wednesday of the month, from 14:00 to 15:00 CET/CEST, online via Microsoft Teams. Subscribers receive the Microsoft Teams invitations for the whole year's calls each January; new users are added to the invitations when they get access. The attendee list in the invitations is hidden, so participants' email addresses are not visible to other institutions.
+
+On the Monday before each call, the slides are uploaded to the Exchange Platform and sent to subscribers by email.
+
+The calls are meant to be interactive, not just an ECOFACT presentation: member institutions sometimes explain why they updated a policy, and external guest speakers share expertise on MPP topics or emerging trends. On request, one or two calls per year can be set up at a time that suits Asia-Pacific time zones.
 
 Agenda 2027 (subject to change; guest speakers are announced later):
 - 27 January 2027: Metals and Mining
@@ -101,6 +110,10 @@ Subscribers can add colleagues up to their package's user limit. New users can b
 - is added to the invitations for the monthly calls.
 
 Questions about invoices, contracts, terms and conditions, or supplier onboarding documents (company registration details and similar) are handled by the team: HuMMphrey passes them on.
+
+The platform's call-agenda folder is cleared at the start of each year. Slides and recordings from earlier years remain available on request: ask the team.
+
+If you already use ECOFACT's Policy Outlook, MPP uses the same ECOFACT login.
 
 For login problems on the platform, contact exchange@ecofact.com or ask HuMMphrey to pass the problem on. Never ask visitors for passwords, and never give any out.
 
@@ -146,6 +159,15 @@ A: Not by default. Additional institutions can be set up as a separate one-off s
 
 Q: Can I watch a call I missed?
 A: Yes. Recordings and slides of past calls are on the ECOFACT Exchange Platform.
+
+Q: Do you use banks' internal policies?
+A: No. MPP analyses only what institutions publish on their websites.
+
+Q: Will other institutions see my email address in the call invitation?
+A: No. The attendee list in the invitations is hidden.
+
+Q: Where do I find slides or recordings from a previous year?
+A: The platform shows the current year; earlier files can be requested from the team at any time.
 
 Q: I'm in Asia-Pacific; can I attend?
 A: The regular calls are at 14:00–15:00 CET/CEST. On request, one or two calls per year can be set up at an APAC-friendly time.

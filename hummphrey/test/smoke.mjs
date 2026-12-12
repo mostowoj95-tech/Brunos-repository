@@ -39,6 +39,8 @@ try {
   assert.match(j.reply, /Reference MPP-/);
   assert.equal(hooks.length, 1); assert.equal(hooks[0].kind, "access_request"); assert.equal(hooks[0].email, "ada@testbank.example");
   assert.equal(hooks[0].card.type, "AdaptiveCard");
+  assert.match(hooks[0].checklist, /OnePageCRM/);
+  assert.match(JSON.stringify(hooks[0].card), /Set-up checklist/);
   console.log("ok  access request reaches the hand-off webhook");
 
   // 3. wrong origin refused

@@ -37,10 +37,10 @@ In Power Automate → **Create** → **Instant cloud flow** → trigger **When a
 
 1. **Trigger** – paste this as the request body JSON schema (or use "Use sample payload" with a test call):
    ```json
-   {"type":"object","properties":{"kind":{"type":"string"},"reference":{"type":"string"},"title":{"type":"string"},"name":{"type":"string"},"organisation":{"type":"string"},"email":{"type":"string"},"role":{"type":"string"},"notes":{"type":"string"},"category":{"type":"string"},"summary":{"type":"string"},"message":{"type":"string"},"page":{"type":"string"},"transcript":{"type":"string"},"received":{"type":"string"},"card":{"type":"object"}}}
+   {"type":"object","properties":{"kind":{"type":"string"},"reference":{"type":"string"},"title":{"type":"string"},"name":{"type":"string"},"organisation":{"type":"string"},"email":{"type":"string"},"role":{"type":"string"},"notes":{"type":"string"},"category":{"type":"string"},"summary":{"type":"string"},"message":{"type":"string"},"page":{"type":"string"},"transcript":{"type":"string"},"checklist":{"type":"string"},"received":{"type":"string"},"card":{"type":"object"}}}
    ```
 2. **Microsoft Teams → Post card in a chat or channel**: Post as *Flow bot*, Post in *Channel*, pick the MPP team and channel. For **Adaptive Card**, use the expression `string(triggerBody()?['card'])`.
-3. **Office 365 Outlook → Send an email (V2)**: To = the MPP inbox, Subject = `title` + ` (` + `reference` + `)`, Body = name, organisation, email, role, notes or message, and the transcript. Optionally set *Reply To* = `email`, so the team can reply directly.
+3. **Office 365 Outlook → Send an email (V2)**: To = the MPP inbox, Subject = `title` + ` (` + `reference` + `)`, Body = name, organisation, email, role, notes or message, `checklist` (the set-up steps from the MPP Handbook, filled only for access requests) and the transcript. Optionally set *Reply To* = `email`, so the team can reply directly.
 4. Save. Copy the trigger's **HTTP URL**: that is `HANDOFF_WEBHOOK_URL`.
 
 ## 3. Deploy the Worker
