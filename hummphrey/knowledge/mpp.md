@@ -25,6 +25,8 @@ MPP analyses only publicly available documents: the policies, frameworks and rep
 
 MPP looks at how institutions handle sensitive areas such as oil and gas or human rights, and also at how they disclose climate commitments, respond to nature-related risks, and address concerns such as greenwashing.
 
+Language: all MPP content and the monthly calls are in English.
+
 # The 20 financial institutions analysed
 
 Bank of America, Barclays, BBVA, BNP Paribas, Citi, Crédit Agricole, Deutsche Bank, Goldman Sachs, HSBC, ING, J.P. Morgan, Mizuho, Morgan Stanley, MUFG, Santander, SMBC, Société Générale, Standard Chartered, UBS, Wells Fargo.
