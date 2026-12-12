@@ -1,0 +1,30 @@
+name = "hummphrey"
+main = "src/index.ts"
+compatibility_date = "2026-11-01"
+compatibility_flags = ["nodejs_compat"]
+
+# Serves public/hummphrey.js (the website widget) and public/demo.html
+[assets]
+directory = "./public"
+run_worker_first = ["/api/*"]
+
+# Bundle the knowledge base as plain text
+[[rules]]
+type = "Text"
+globs = ["**/*.md"]
+fallthrough = true
+
+# Per-visitor rate limit: 15 chat requests per minute per IP
+[[ratelimits]]
+name = "LIMITER"
+namespace_id = "1001"
+simple = { limit = 15, period = 60 }
+
+[vars]
+# Sites allowed to call the chat API (comma-separated). Add staging sites if needed.
+ALLOWED_ORIGINS = "https://www.ecofact.com,https://ecofact.com"
+MODEL = "claude-opus-5-5"
+
+# Secrets (set with `npx wrangler secret put NAME`, never commit them):
+#   ANTHROPIC_API_KEY   - Anthropic API key
+#   HANDOFF_WEBHOOK_URL - Power Automate "When a HTTP request is received" URL
