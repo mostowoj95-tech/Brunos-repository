@@ -1,0 +1,388 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>MPP client assistant</title>
+<meta name="claude:search" content="A client relationship chatbot for the Monitoring Peer Policies (MPP) programme. Clients chat to ask questions or request access; the team console tracks enquiries, a user register with onboarding steps, and an editable FAQ and example replies the bot learns from. Navy page with a chat window and tabbed admin console, like a help desk.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Red+Hat+Display:wght@600;800&family=Red+Hat+Text:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:#0b1433;--panel:light-dark(#ffffff,#121d45);--ink:light-dark(#101418,#eef1fb);--soft:light-dark(#5b6274,#a9b2d4);--line:light-dark(#dfe3ee,#26336a);--fill:light-dark(#f3f5fa,#18245a);--blue:#3b4fd8;--teal:#4fc1c6;--yel:#f7e463;--red:#e8452c;--onbg:#eef1fb}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--onbg);font:16px/1.55 "Red Hat Text",system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:"Red Hat Display",system-ui,sans-serif;line-height:1.05;margin:0}
+h1{font-size:clamp(32px,5vw,48px);font-weight:800}
+h2{font-size:22px;font-weight:800}
+h3{font-size:17px;font-weight:600}
+button,input,textarea,select{font:inherit;font-size:16px}
+button{min-height:44px;padding:0 16px;border-radius:10px;border:0;background:var(--blue);color:#fff;font-weight:700;cursor:pointer}
+button.ghost{background:transparent;color:inherit;border:1px solid var(--line)}
+button.small{min-height:36px;padding:0 12px;font-size:14px}
+button:disabled{opacity:.5;cursor:default}
+:focus-visible{outline:3px solid var(--yel);outline-offset:2px}
+input,textarea,select{width:100%;padding:10px 12px;border-radius:10px;border:1px solid var(--line);background:var(--panel);color:var(--ink)}
+textarea{min-height:90px;resize:vertical}
+label{display:block;font-size:14px;color:var(--soft);margin:10px 0 4px}
+.wrap{max-width:1240px;margin:0 auto;padding:24px 16px 48px}
+header.top{display:flex;flex-wrap:wrap;gap:16px;align-items:end;justify-content:space-between;padding-bottom:20px}
+header.top p{margin:8px 0 0;color:#a9b2d4;max-width:60ch}
+.tabs{display:flex;gap:6px;flex-wrap:wrap}
+.tabs button{background:transparent;border:1px solid #26336a;color:var(--onbg)}
+.tabs button[aria-selected=true]{background:var(--teal);color:#0b1433;border-color:var(--teal)}
+.card{background:var(--panel);color:var(--ink);border-radius:18px;padding:20px}
+.grid{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:16px}
+@media(max-width:860px){.grid{grid-template-columns:minmax(0,1fr)}}
+#chat{display:flex;flex-direction:column;height:min(72vh,720px);padding:0;overflow:hidden}
+#log{flex:1;overflow-y:auto;padding:20px;display:flex;flex-direction:column;gap:12px}
+.msg{max-width:85%;padding:12px 14px;border-radius:14px;white-space:pre-wrap;overflow-wrap:anywhere}
+.msg.bot{background:var(--fill);align-self:flex-start;border-top-left-radius:4px}
+.msg.me{background:var(--blue);color:#fff;align-self:flex-end;border-top-right-radius:4px}
+.msg.note{align-self:center;background:transparent;color:var(--soft);font-size:14px;text-align:center}
+.msg.ticket{background:color-mix(in srgb,var(--yel) 35%,var(--panel));align-self:flex-start;font-size:15px}
+#composer{display:flex;gap:8px;padding:12px;border-top:1px solid var(--line)}
+#composer textarea{min-height:44px;height:44px}
+.chips{display:flex;flex-wrap:wrap;gap:8px;padding:0 20px 12px}
+.chips button{background:var(--fill);color:var(--ink);font-weight:500;font-size:14px;min-height:36px}
+.side h2{margin-bottom:8px}
+.side ol{padding-left:20px;margin:8px 0 0}
+.side li{margin:6px 0}
+.stat{display:flex;gap:12px;margin-top:16px}
+.stat div{flex:1;background:var(--fill);border-radius:12px;padding:12px}
+.stat b{display:block;font:800 32px/1 "Red Hat Display",sans-serif}
+.stat span{font-size:14px;color:var(--soft)}
+.list{display:flex;flex-direction:column;gap:12px}
+.item{border:1px solid var(--line);border-radius:14px;padding:14px}
+.item .meta{font-size:14px;color:var(--soft);margin:4px 0 8px}
+.row{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.pill{display:inline-block;font-size:13px;font-weight:700;padding:2px 10px;border-radius:99px;background:var(--fill)}
+.pill.open{background:var(--yel);color:#0b1433}
+.pill.new{background:var(--red);color:#fff}
+.pill.done{background:var(--teal);color:#0b1433}
+.steps{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:8px;margin:10px 0}
+.steps label{display:flex;gap:8px;align-items:center;margin:0;padding:8px 10px;border-radius:10px;background:var(--fill);color:var(--ink);font-size:15px;min-height:44px;cursor:pointer}
+.steps input{width:20px;height:20px}
+.bar{height:8px;border-radius:9px;background:var(--fill);overflow:hidden;margin-top:6px}
+.bar i{display:block;height:100%;background:var(--teal)}
+.split{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:16px}
+@media(max-width:760px){.split{grid-template-columns:minmax(0,1fr)}}
+.hint{font-size:14px;color:var(--soft)}
+.toolbar{display:flex;flex-wrap:wrap;gap:8px;justify-content:space-between;align-items:center;margin-bottom:14px}
+.toolbar input,.toolbar select{width:auto;flex:1 1 180px}
+[hidden]{display:none!important}
+#toast{position:fixed;left:50%;bottom:20px;transform:translateX(-50%);background:var(--yel);color:#0b1433;padding:10px 16px;border-radius:10px;font-weight:700}
+@media(prefers-reduced-motion:no-preference){.msg{animation:in .2s ease-out}@keyframes in{from{opacity:0;transform:translateY(4px)}}}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header class="top">
+    <div>
+      <h1>MPP client assistant</h1>
+      <p>Questions about Monitoring Peer Policies, access for new colleagues, webinars and deliverables. Anything the assistant can't settle goes straight to the Ecofact MPP team.</p>
+    </div>
+    <nav class="tabs" role="tablist" id="tabs">
+      <button role="tab" data-v="chat" aria-selected="true">Chat</button>
+      <button role="tab" data-v="enq" hidden>Enquiries <span id="nEnq"></span></button>
+      <button role="tab" data-v="users" hidden>Users <span id="nUsers"></span></button>
+      <button role="tab" data-v="kb" hidden>Knowledge</button>
+    </nav>
+  </header>
+
+  <section id="v-chat" class="grid">
+    <div class="card" id="chat">
+      <div id="log" aria-live="polite"></div>
+      <div class="chips" id="chips"></div>
+      <form id="composer">
+        <textarea id="q" rows="1" placeholder="Ask about MPP or request access…" aria-label="Your message"></textarea>
+        <button id="send">Send</button>
+      </form>
+    </div>
+    <aside class="card side">
+      <h2>What I can help with</h2>
+      <ol>
+        <li>Explain MPP: the peer set, sectors, the monthly webinar and how deliverables arrive.</li>
+        <li>Set up access for a new colleague: I'll collect the details and pass them to the team.</li>
+        <li>Log any other request or issue, with a reference number, for the team to follow up.</li>
+      </ol>
+      <p class="hint">Answers come from the MPP knowledge base the team maintains. If something isn't covered, I'll say so rather than guess.</p>
+      <div class="stat" id="teamStat" hidden>
+        <div><b id="sOpen">0</b><span>open enquiries</span></div>
+        <div><b id="sSetup">0</b><span>users in setup</span></div>
+      </div>
+    </aside>
+  </section>
+
+  <section id="v-enq" class="card" hidden>
+    <div class="toolbar">
+      <h2>Client enquiries</h2>
+      <select id="enqFilter" aria-label="Filter enquiries"><option value="open">Needs the team</option><option value="answered">Answered by assistant</option><option value="resolved">Resolved</option><option value="all">All</option></select>
+    </div>
+    <div class="list" id="enqList"></div>
+  </section>
+
+  <section id="v-users" class="card" hidden>
+    <div class="toolbar">
+      <h2>User register</h2>
+      <input id="userSearch" placeholder="Search name, bank or email" aria-label="Search users">
+      <button id="addUser">Add user</button>
+    </div>
+    <form id="userForm" class="item" hidden>
+      <h3>New user</h3>
+      <div class="split">
+        <div><label for="uName">Name</label><input id="uName" required></div>
+        <div><label for="uOrg">Bank / organisation</label><input id="uOrg" required></div>
+        <div><label for="uEmail">Email</label><input id="uEmail" type="email" required></div>
+        <div><label for="uRole">Role</label><input id="uRole"></div>
+      </div>
+      <label for="uNotes">Notes (access level, sectors of interest…)</label><textarea id="uNotes"></textarea>
+      <div class="row" style="margin-top:10px"><button>Save user</button><button type="button" class="ghost" id="cancelUser">Cancel</button></div>
+    </form>
+    <div class="list" id="userList"></div>
+  </section>
+
+  <section id="v-kb" hidden>
+    <div class="split">
+      <div class="card">
+        <div class="toolbar"><h2>FAQ</h2><button class="small" id="addFaq">Add entry</button></div>
+        <p class="hint">The assistant answers clients only from these entries and the programme notes below. Keep them current.</p>
+        <div class="list" id="faqList"></div>
+      </div>
+      <div class="card">
+        <div class="toolbar"><h2>Example replies</h2><button class="small" id="addEx">Add example</button></div>
+        <p class="hint">Past enquiries with the reply the team sent. The assistant copies their tone and content. Paste old emails here, or save a resolved enquiry.</p>
+        <div class="list" id="exList"></div>
+      </div>
+    </div>
+    <div class="card" style="margin-top:16px">
+      <div class="toolbar"><h2>Programme notes &amp; contacts</h2><button class="small" id="saveNotes">Save notes</button></div>
+      <p class="hint">Free text the assistant always reads: team contact address, webinar slot, access systems, anything else clients often need.</p>
+      <textarea id="notes" style="min-height:160px"></textarea>
+    </div>
+  </section>
+</div>
+<div id="toast" hidden></div>
+
+<script>
+{
+const $=s=>document.querySelector(s);
+const esc=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const fmt=t=>t?new Date(t).toLocaleString([], {dateStyle:'medium',timeStyle:'short'}):'';
+const ref=()=>'MPP-'+Date.now().toString(36).toUpperCase().slice(-6);
+let db=null,sample=null,user=null,isTeam=false,canWrite=null;
+let faq=[],examples=[],notes='',enquiries=[],users=[];
+let convo=[],busy=false;
+
+function toast(t){const e=$('#toast');e.textContent=t;e.hidden=false;clearTimeout(toast.t);toast.t=setTimeout(()=>e.hidden=true,2600)}
+async function copy(t){try{await navigator.clipboard.writeText(t);toast('Copied')}catch{toast('Copy blocked: select the text and copy it')}}
+
+/* ---------- tabs ---------- */
+function show(v){
+  for(const b of document.querySelectorAll('#tabs button'))b.setAttribute('aria-selected',b.dataset.v===v);
+  for(const s of ['chat','enq','users','kb'])$('#v-'+s).hidden=s!==v;
+}
+$('#tabs').addEventListener('click',e=>{const b=e.target.closest('button');if(b){show(b.dataset.v);if(isTeam)location.hash=b.dataset.v==='chat'?'':b.dataset.v}});
+
+/* ---------- chat ---------- */
+function bubble(cls,text){const d=document.createElement('div');d.className='msg '+cls;d.textContent=text;$('#log').append(d);$('#log').scrollTop=1e9;return d}
+const starters=['What is MPP and which banks are covered?','I need access for a new colleague','When is the next webinar?','I can\'t find this month\'s materials'];
+$('#chips').innerHTML=starters.map(s=>`<button type="button">${esc(s)}</button>`).join('');
+$('#chips').addEventListener('click',e=>{const b=e.target.closest('button');if(b){$('#q').value=b.textContent;ask()}});
+bubble('bot','Hello. I\'m the MPP assistant. Ask me about the programme, or tell me who needs access and I\'ll get them set up.');
+
+function knowledge(){
+  const f=faq.map(x=>`Q: ${x.q}\nA: ${x.a}`).join('\n\n')||'(no FAQ entries yet)';
+  const ex=examples.slice(0,15).map(x=>`Client: ${x.q}\nTeam reply: ${x.a}`).join('\n\n')||'(none yet)';
+  return `PROGRAMME BACKGROUND
+Monitoring Peer Policies (MPP) is Ecofact's service that tracks the sustainability, climate and sector-policy positioning of a defined peer set of 20 banks, turns their published disclosures into structured, comparable intelligence, and presents it in a monthly MPP webinar. Work runs continuously (report monitoring), per publication (framework extraction by sector, then year-on-year change detection classed as new commitment / strengthened / weakened / dropped), and monthly (deep-dive and news scan, webinar deck, webinar). Sectors include climate/nature/water, infrastructure, transportation, defence and ESR due diligence. Default language English, German where needed.
+
+TEAM NOTES
+${notes||'(none)'}
+
+FAQ
+${f}
+
+EXAMPLE REPLIES FROM THE TEAM
+${ex}`;
+}
+const SYS=()=>`You are the MPP client assistant for Ecofact, answering clients of the Monitoring Peer Policies programme in a chat window.
+Rules:
+- Answer only from the knowledge below. If the answer is not there, say you'll pass it to the MPP team and call log_enquiry with needs_team=true. Never invent dates, prices, names, links or commitments.
+- Requests needing a person (complaints, contract or pricing questions, missing deliverables, access problems, anything sensitive): call log_enquiry with needs_team=true.
+- When a question is fully answered from the knowledge, call log_enquiry once with needs_team=false so the team sees it.
+- New user / access request: collect full name, bank or organisation, email and role (ask for what's missing, a couple of fields at a time). Then call request_access once. Tell them the team will grant access, send a welcome email and add them to the webinar invitations.
+- After a tool returns a reference, give it to the client.
+- Be brief, warm and professional. Plain text, no markdown headings. Reply in the client's language (English or German).
+
+${knowledge()}`;
+
+const tools=[
+  {name:'request_access',description:'Register a new MPP user so the team can grant access, send the welcome email and add webinar invites.',
+   inputSchema:{type:'object',properties:{name:{type:'string'},org:{type:'string'},email:{type:'string'},role:{type:'string'},notes:{type:'string'}},required:['name','org','email']},
+   execute:async i=>saveRecord('users',{name:i.name,org:i.org,email:i.email,role:i.role||'',notes:i.notes||'',source:'chat',steps:{recorded:true,access:false,welcome:false,webinar:false}},'New user request',`${i.name} (${i.org}, ${i.email}${i.role?', '+i.role:''})`)},
+  {name:'log_enquiry',description:'Log the client enquiry for the team.',
+   inputSchema:{type:'object',properties:{summary:{type:'string',description:'One line'},category:{type:'string',enum:['programme','access','webinar','deliverables','commercial','technical','other']},question:{type:'string',description:'The client\'s question in their words'},answer:{type:'string',description:'What you told them'},needs_team:{type:'boolean'},client_name:{type:'string'},client_org:{type:'string'}},required:['summary','question','needs_team']},
+   execute:async i=>saveRecord('enquiries',{summary:i.summary,category:i.category||'other',question:i.question,answer:i.answer||'',client:[i.client_name,i.client_org].filter(Boolean).join(', '),status:i.needs_team?'open':'answered'},i.needs_team?'Passed to the MPP team':null,i.summary)}
+];
+
+async function saveRecord(col,data,label,line){
+  const id=ref();
+  const body={...data,ref:id,created:Date.now()};
+  try{
+    if(!db||canWrite===false)throw 0;
+    await db.collection(col).doc(id).set(body);
+    if(label)ticket(`${label} · ${id}\n${line}`);
+    return {saved:true,reference:id};
+  }catch{
+    if(label){const t=ticket(`${label} · ${id}\n${line}\n\nThis page couldn't save it for you. Please send the text below to your Ecofact MPP contact by email.`);
+      const b=document.createElement('button');b.className='small';b.style.marginTop='8px';b.textContent='Copy request';
+      b.onclick=()=>copy(`${label} (${id})\n${Object.entries(data).filter(([k,v])=>typeof v==='string'&&v).map(([k,v])=>k+': '+v).join('\n')}`);t.append(document.createElement('br'),b)}
+    return {saved:false,reference:id,note:'Could not save. The client has been shown a copy button to email the request to the team.'};
+  }
+}
+function ticket(t){return bubble('ticket',t)}
+
+async function ask(){
+  const q=$('#q').value.trim();if(!q||busy)return;
+  $('#q').value='';$('#chips').hidden=true;bubble('me',q);convo.push({role:'user',content:q});
+  if(!sample){bubble('bot','The assistant isn\'t available in this view. Please contact your Ecofact MPP team directly.');return}
+  busy=true;$('#send').disabled=true;const out=bubble('bot','Thinking…');
+  try{
+    const r=await sample([{role:'user',content:SYS()+'\n\n--- CONVERSATION ---'},{role:'assistant',content:'Understood.'},...convo],{tools,cache:false,onText:({text})=>{out.textContent=text||'Thinking…'}});
+    out.textContent=r.text||'Done.';convo.push({role:'assistant',content:r.text||'Done.'});
+  }catch(e){
+    out.textContent=e?.code==='rate_limited'?'I\'m getting a lot of questions right now. Please try again in a minute.':e?.code==='not_granted'?'The assistant needs your permission to answer. Reload and allow it, or contact the MPP team.':'Something went wrong on my side. Please try again.';
+    convo.pop();
+  }finally{busy=false;$('#send').disabled=false;$('#q').focus()}
+}
+$('#composer').addEventListener('submit',e=>{e.preventDefault();ask()});
+$('#q').addEventListener('keydown',e=>{if(e.key==='Enter'&&!e.shiftKey){e.preventDefault();ask()}});
+
+/* ---------- team: enquiries ---------- */
+function renderEnq(){
+  const f=$('#enqFilter').value;
+  const rows=enquiries.filter(x=>f==='all'||x.status===f);
+  const open=enquiries.filter(x=>x.status==='open').length;
+  $('#nEnq').textContent=open?`(${open})`:'';$('#sOpen').textContent=open;
+  $('#enqList').innerHTML=rows.length?rows.map(x=>`<div class="item" data-id="${esc(x.id)}">
+    <div class="row"><span class="pill ${x.status==='open'?'open':x.status==='resolved'?'done':''}">${esc(x.status)}</span><h3>${esc(x.summary)}</h3></div>
+    <div class="meta">${esc(x.ref)} · ${esc(x.category)} · ${esc(x.client||'client not named')} · ${esc(fmt(x.created))}</div>
+    <div><b>Client:</b> ${esc(x.question)}</div>
+    ${x.answer?`<div style="margin-top:6px"><b>Assistant told them:</b> ${esc(x.answer)}</div>`:''}
+    <label for="r-${esc(x.id)}">Team reply</label>
+    <textarea id="r-${esc(x.id)}" data-f="reply">${esc(x.reply||'')}</textarea>
+    <div class="row" style="margin-top:8px">
+      <button class="small" data-a="draft">Draft reply</button>
+      <button class="small ghost" data-a="copy">Copy</button>
+      <button class="small ghost" data-a="save">Save</button>
+      ${x.status!=='resolved'?'<button class="small ghost" data-a="resolve">Mark resolved</button>':'<button class="small ghost" data-a="reopen">Reopen</button>'}
+      <button class="small ghost" data-a="learn">Save as example</button>
+      <button class="small ghost" data-a="del">Delete</button>
+    </div></div>`).join(''):'<p class="hint">Nothing here.</p>';
+}
+$('#enqFilter').addEventListener('change',renderEnq);
+$('#enqList').addEventListener('click',async e=>{
+  const b=e.target.closest('button[data-a]');if(!b)return;
+  const it=b.closest('.item'),id=it.dataset.id,x=enquiries.find(r=>r.id===id),ta=it.querySelector('textarea'),d=db.collection('enquiries').doc(id);
+  const a=b.dataset.a;
+  if(a==='copy')return copy(ta.value);
+  if(a==='draft'){
+    if(!sample)return toast('Claude is not available here');
+    b.disabled=true;ta.value='Drafting…';
+    try{const r=await sample(`Draft a short email reply from the Ecofact MPP team to this client enquiry. Use only facts from the knowledge below; where a fact is missing, leave a clearly marked gap like [confirm date]. Match the tone of the example replies. Plain text, with greeting and sign-off "The Ecofact MPP team".\n\n${knowledge()}\n\nENQUIRY (${x.client||'client'}): ${x.question}`,{cache:false,onText:({text})=>ta.value=text});ta.value=r.text}
+    catch{ta.value=x.reply||'';toast('Could not draft a reply')}
+    b.disabled=false;return;
+  }
+  try{
+    if(a==='save')await d.update({reply:ta.value});
+    if(a==='resolve')await d.update({reply:ta.value,status:'resolved',resolved:Date.now()});
+    if(a==='reopen')await d.update({status:'open'});
+    if(a==='del'){await d.delete();}
+    if(a==='learn'){if(!ta.value.trim())return toast('Write the reply first');await db.collection('examples').doc(ref()).set({q:x.question,a:ta.value,created:Date.now()});toast('Saved as example')}
+    else toast('Saved');
+  }catch{toast('Could not save')}
+});
+
+/* ---------- team: users ---------- */
+const STEPS=[['recorded','Recorded'],['access','Access granted'],['welcome','Welcome email sent'],['webinar','Webinar invite sent']];
+function renderUsers(){
+  const s=$('#userSearch').value.toLowerCase();
+  const rows=users.filter(u=>!s||[u.name,u.org,u.email].join(' ').toLowerCase().includes(s));
+  const inSetup=users.filter(u=>STEPS.some(([k])=>!u.steps?.[k])).length;
+  $('#nUsers').textContent=inSetup?`(${inSetup})`:'';$('#sSetup').textContent=inSetup;
+  $('#userList').innerHTML=rows.length?rows.map(u=>{
+    const done=STEPS.filter(([k])=>u.steps?.[k]).length;
+    return `<div class="item" data-id="${esc(u.id)}">
+    <div class="row"><span class="pill ${done===4?'done':u.source==='chat'&&done<2?'new':'open'}">${done===4?'Active':u.source==='chat'&&done<2?'New request':'In setup'}</span><h3>${esc(u.name)}</h3></div>
+    <div class="meta">${esc(u.org)} · ${esc(u.email)}${u.role?' · '+esc(u.role):''} · ${esc(u.ref)} · ${esc(fmt(u.created))}</div>
+    ${u.notes?`<div>${esc(u.notes)}</div>`:''}
+    <div class="steps">${STEPS.map(([k,l])=>`<label><input type="checkbox" data-k="${k}" ${u.steps?.[k]?'checked':''}>${l}</label>`).join('')}</div>
+    <div class="bar"><i style="width:${done*25}%"></i></div>
+    <div class="row" style="margin-top:10px"><button class="small" data-a="welcome">Draft welcome email</button><button class="small ghost" data-a="del">Remove</button></div>
+    <textarea data-f="mail" hidden></textarea><div class="row" data-f="mailbar" hidden style="margin-top:8px"><button class="small ghost" data-a="copymail">Copy email</button></div>
+    </div>`}).join(''):'<p class="hint">No users yet. Add one, or they appear here when a client requests access in the chat.</p>';
+}
+$('#userSearch').addEventListener('input',renderUsers);
+$('#addUser').onclick=()=>{$('#userForm').hidden=false;$('#uName').focus()};
+$('#cancelUser').onclick=()=>{$('#userForm').hidden=true};
+$('#userForm').addEventListener('submit',async e=>{
+  e.preventDefault();const id=ref();
+  try{await db.collection('users').doc(id).set({ref:id,name:$('#uName').value.trim(),org:$('#uOrg').value.trim(),email:$('#uEmail').value.trim(),role:$('#uRole').value.trim(),notes:$('#uNotes').value.trim(),source:'team',created:Date.now(),steps:{recorded:true,access:false,welcome:false,webinar:false}});
+    e.target.reset();e.target.hidden=true;toast('User added')}catch{toast('Could not save')}
+});
+$('#userList').addEventListener('change',async e=>{
+  const c=e.target.closest('input[data-k]');if(!c)return;
+  const id=c.closest('.item').dataset.id,u=users.find(x=>x.id===id);
+  try{await db.collection('users').doc(id).update({steps:{...u.steps,[c.dataset.k]:c.checked}})}catch{c.checked=!c.checked;toast('Could not save')}
+});
+$('#userList').addEventListener('click',async e=>{
+  const b=e.target.closest('button[data-a]');if(!b)return;
+  const it=b.closest('.item'),id=it.dataset.id,u=users.find(x=>x.id===id),ta=it.querySelector('[data-f=mail]');
+  if(b.dataset.a==='copymail')return copy(ta.value);
+  if(b.dataset.a==='del'){try{await db.collection('users').doc(id).delete();toast('Removed')}catch{toast('Could not remove')}return}
+  if(!sample)return toast('Claude is not available here');
+  ta.hidden=false;it.querySelector('[data-f=mailbar]').hidden=false;b.disabled=true;ta.value='Drafting…';
+  try{const r=await sample(`Write a welcome email from the Ecofact MPP team to a new user of the Monitoring Peer Policies programme. Include: subject line, a short intro to what MPP gives them, how they'll get access, the monthly webinar, and who to contact. Use only facts from the knowledge below; mark missing facts as [to confirm]. Plain text.\n\n${knowledge()}\n\nNEW USER: ${u.name}, ${u.role||'role not given'}, ${u.org}. Notes: ${u.notes||'none'}`,{cache:false,onText:({text})=>ta.value=text});ta.value=r.text}
+  catch{ta.value='';toast('Could not draft the email')}
+  b.disabled=false;
+});
+
+/* ---------- team: knowledge ---------- */
+function kbItem(x,kind){return `<div class="item" data-id="${esc(x.id)}" data-k="${kind}">
+  <label>${kind==='faq'?'Question':'Client enquiry'}</label><textarea data-f="q" style="min-height:60px">${esc(x.q)}</textarea>
+  <label>${kind==='faq'?'Answer':'Team reply'}</label><textarea data-f="a">${esc(x.a)}</textarea>
+  <div class="row" style="margin-top:8px"><button class="small" data-a="save">Save</button><button class="small ghost" data-a="del">Delete</button>${x.draft?'<span class="pill open">Draft, please check</span>':''}</div></div>`}
+function renderKb(){
+  $('#faqList').innerHTML=faq.map(x=>kbItem(x,'faq')).join('')||'<p class="hint">No entries yet.</p>';
+  $('#exList').innerHTML=examples.map(x=>kbItem(x,'examples')).join('')||'<p class="hint">No examples yet.</p>';
+}
+for(const [btn,col] of [['#addFaq','faq'],['#addEx','examples']])$(btn).onclick=async()=>{try{await db.collection(col).doc(ref()).set({q:'',a:'',created:Date.now()})}catch{toast('Could not add')}};
+$('#v-kb').addEventListener('click',async e=>{
+  const b=e.target.closest('button[data-a]');if(!b)return;
+  const it=b.closest('.item'),d=db.collection(it.dataset.k).doc(it.dataset.id);
+  try{if(b.dataset.a==='del'){await d.delete();toast('Deleted')}else{await d.update({q:it.querySelector('[data-f=q]').value,a:it.querySelector('[data-f=a]').value,draft:false});toast('Saved')}}catch{toast('Could not save')}
+});
+$('#saveNotes').onclick=async()=>{try{await db.doc('kb/notes').set({text:$('#notes').value,updated:Date.now()});toast('Notes saved')}catch{toast('Could not save')}};
+
+/* ---------- data ---------- */
+const list=s=>s.docs.map(d=>({id:d.id,...d.data()}));
+function keepFocus(fn){const a=document.activeElement;if(a&&a.closest&&a.closest('.item')&&a.matches('textarea,input[type=text]'))return;fn()}
+(async()=>{
+  [db,sample,user]=await Promise.all([claude.use('db'),claude.use('sample'),claude.use('user')]);
+  if(user){isTeam=!!(await user.canEdit())||!!(await user.isOwner());canWrite=await user.can('data.write')}
+  if(!db)return;
+  db.collection('faq').orderBy('created').onSnapshot(s=>{faq=list(s);keepFocus(renderKb)},()=>{});
+  db.doc('kb/notes').onSnapshot(s=>{notes=s.exists?s.data().text||'':'';if(document.activeElement!==$('#notes'))$('#notes').value=notes},()=>{});
+  if(!isTeam)return;
+  for(const b of document.querySelectorAll('#tabs button[hidden]'))b.hidden=false;
+  $('#teamStat').hidden=false;
+  db.collection('examples').orderBy('created','desc').onSnapshot(s=>{examples=list(s);keepFocus(renderKb)},()=>{});
+  db.collection('enquiries').orderBy('created','desc').limit(500).onSnapshot(s=>{enquiries=list(s);keepFocus(renderEnq)},()=>toast('Enquiries could not load'));
+  db.collection('users').orderBy('created','desc').limit(1000).onSnapshot(s=>{users=list(s);keepFocus(renderUsers)},()=>toast('Users could not load'));
+  const h=location.hash.slice(1);if(['enq','users','kb'].includes(h))show(h);
+})();
+}
+</script>
+</body>
+</html>
