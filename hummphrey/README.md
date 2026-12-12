@@ -29,7 +29,7 @@ Nothing is stored by HuMMphrey itself. Conversations live in the visitor's brows
 
 ## 1. Fill in the knowledge
 
-Edit `knowledge/mpp.md`. Every `TODO` is a gap: until it is filled, HuMMphrey says it doesn't know and offers to put the visitor in touch with the team. Write it as you would brief a new colleague. Leave out anything confidential, because visitors can ask about anything in the file.
+`knowledge/mpp.md` is filled from the 2026 MPP deck, the 26Q4 product sheet and the 2027 call agenda. Update it whenever these change, e.g. the agenda each year or new guest speakers. Prices are deliberately left out: HuMMphrey passes pricing questions to the team. Write it as you would brief a new colleague. Leave out anything confidential, because visitors can ask about anything in the file.
 
 ## 2. Set up the hand-off flow (Teams + email)
 
