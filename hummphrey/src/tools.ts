@@ -35,7 +35,7 @@ export const TOOLS: Anthropic.Beta.BetaTool[] = [
         ...contactProps,
         category: {
           type: "string",
-          enum: ["prospect", "pricing", "demo", "deliverables", "access_problem", "complaint", "other"],
+          enum: ["prospect", "pricing", "demo", "deliverables", "access_problem", "billing", "complaint", "other"],
         },
         summary: { type: "string", description: "One line for the team" },
         message: { type: "string", description: "The visitor's request in their own words, with relevant detail from the chat" },

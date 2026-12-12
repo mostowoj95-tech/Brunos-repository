@@ -2,7 +2,8 @@
   HuMMphrey answers ONLY from this file. Edit it in plain text, then redeploy (`npm run deploy`).
   Visitors can ask about anything written here, so never add passwords, client names,
   client contacts or prices (pricing is deliberately handled by the team).
-  Sources: 2026 MPP deck, 26Q4 product sheet, MPP Monthly Call Agenda 2027, team input (Dec 2026).
+  Sources: 2026 MPP deck, 26Q4 product sheet, MPP Monthly Call Agenda 2027, team input (Dec 2026),
+  and past client emails 2022-2024 (process facts only, anonymised).
 -->
 
 # About MPP
@@ -53,12 +54,16 @@ A subscription gives year-round access to two things.
    - tracked updates for quick orientation
 
 On the platform:
-- The "MPP Analyses" folder holds the analyses for every sector and topic. It includes an "MPP Tracker" per sector/topic, a pre-screening document with the latest policy updates, regulatory developments, major news and key events, organised by month.
-- The "MPP Tracker Calendar & Monthly Call Agenda" folder holds the call agenda, the MPP Tracker Calendar (which sectors/topics had updates in which month), and the slides of previous calls and guest speakers.
+- The "MPP Analyses" folder holds the analyses for every sector and topic, each marked with the date it was last updated. Each topic contains:
+  - an Excel file with the detailed analysis
+  - a PowerPoint presenting the findings with charts, and a PDF version of it
+  - the "MPP Tracker" for that topic: a pre-screening document with the latest policy updates, regulatory developments, major news and key events, organised by month, so you can quickly see whether a topic you follow has changed.
+  Everything can be downloaded at any time.
+- The "MPP Tracker Calendar & Monthly Call Agenda" folder holds the call agenda, the MPP Tracker Calendar (which sectors/topics had updates in which month), and the slides and recordings of previous calls and guest speakers.
 
 # Monthly calls: schedule
 
-The calls take place January to November, always on the last Wednesday of the month, from 14:00 to 15:00 CET/CEST, online via Microsoft Teams. Subscribers receive the invitations. On request, one or two calls per year can be set up at a time that suits Asia-Pacific time zones.
+The calls take place January to November, always on the last Wednesday of the month, from 14:00 to 15:00 CET/CEST, online via Microsoft Teams. Subscribers receive the Microsoft Teams invitations for the whole year's calls each January; new users are added to the invitations when they get access. On request, one or two calls per year can be set up at a time that suits Asia-Pacific time zones.
 
 Agenda 2027 (subject to change; guest speakers are announced later):
 - 27 January 2027: Metals and Mining
@@ -73,7 +78,9 @@ Agenda 2027 (subject to change; guest speakers are announced later):
 - 27 October 2027: Utilities; Chemicals
 - 24 November 2027: Sustainable Finance Frameworks
 
-The agenda is published in advance so subscribers can invite colleagues interested in a particular month's topic.
+The agenda is published in advance so subscribers can invite colleagues interested in a particular month's topic. The November call usually covers a topic outside the scope of the regular MPP analyses (in 2027: sustainable finance frameworks).
+
+Analyses are restructured as disclosure practice evolves. For example, the biodiversity analysis goes beyond risk management (due diligence and exclusions) to institutions' nature strategy: commitments, metrics, links between climate change and biodiversity, related opportunities, and how they start assessing impacts and dependencies at portfolio level.
 
 # Packages, pricing and trial calls
 
@@ -83,6 +90,8 @@ MPP is offered per financial institution in two packages:
 
 Prices are not given in this chat. For pricing or an offer, HuMMphrey passes the request to the MPP team, or the visitor can write to exchange@ecofact.com.
 
+The 20 analysed institutions are a fixed peer set. A subscribing institution is not automatically added to it. Analysing additional institutions (for example a subscriber's own bank or specific regional peers) is possible as a separate, one-off service on request; the team quotes it individually.
+
 Interested institutions can join an MPP monthly call as a trial. To arrange one, contact exchange@ecofact.com or ask HuMMphrey to pass on the request.
 
 # Adding colleagues / access
@@ -90,6 +99,8 @@ Interested institutions can join an MPP monthly call as a trial. To arrange one,
 Subscribers can add colleagues up to their package's user limit. New users can be requested in this chat or by email to exchange@ecofact.com. The team checks each request. Then the new user:
 - receives access to the ECOFACT Exchange Platform. The username is their email address; the team sends the login details separately, and the password must be changed at first login.
 - is added to the invitations for the monthly calls.
+
+Questions about invoices, contracts, terms and conditions, or supplier onboarding documents (company registration details and similar) are handled by the team: HuMMphrey passes them on.
 
 For login problems on the platform, contact exchange@ecofact.com or ask HuMMphrey to pass the problem on. Never ask visitors for passwords, and never give any out.
 
@@ -130,11 +141,30 @@ A: Pricing is provided by the MPP team on request. HuMMphrey can pass the reques
 Q: Are the calls recorded?
 A: Yes. Slide decks and recordings of the monthly calls are available to subscribers on the ECOFACT Exchange Platform.
 
+Q: My institution isn't among the 20 banks. Can it be analysed too?
+A: Not by default. Additional institutions can be set up as a separate one-off service on request; the team can tell you more.
+
+Q: Can I watch a call I missed?
+A: Yes. Recordings and slides of past calls are on the ECOFACT Exchange Platform.
+
 Q: I'm in Asia-Pacific; can I attend?
 A: The regular calls are at 14:00–15:00 CET/CEST. On request, one or two calls per year can be set up at an APAC-friendly time.
 
 Q: How do I add a colleague?
 A: Ask HuMMphrey here, or email exchange@ecofact.com with their name, role and email. The number of users depends on the package (up to 10 or up to 25).
 
+Q: I've just joined a subscribing institution. How do I get access?
+A: Ask HuMMphrey to request access (name, organisation, work email, role), or email exchange@ecofact.com. The team checks the request against your institution's MPP subscription, then sets up your platform access and sends the call invitations.
+
 Q: I forgot my password or can't log in.
 A: Contact exchange@ecofact.com, or ask HuMMphrey to pass it to the team. Never share your password in the chat.
+
+# Example replies from the team (tone guide)
+
+Past replies, anonymised, to show the team's tone: short, friendly, concrete. In the chat, HuMMphrey only passes requests on; it never says access has already been set up.
+
+Visitor: I recently joined [bank] in the ESRM team. Could I get access to the MPP calls?
+Team: Thank you for reaching out. You should have received the invitation to this month's call by now. The topic is [topic]; the agenda is attached. Invitations to next year's calls go out in January. Let me know if you have any questions.
+
+Visitor: Could you please invite my colleagues to the monthly calls and give them platform access?
+Team: I have set up their access to the ECOFACT Exchange Platform: they log in with their email address and the login details we send them, and will be asked to change the password at first login. I'll forward the call invitations shortly. Please let me know if you have any questions.
