@@ -74,7 +74,7 @@ Install the free **WPCode** plugin (or use your theme's header/footer scripts se
         data-privacy-url="https://www.ecofact.com/privacy-policy/"></script>
 ```
 
-- `data-color` – button and header colour. Set it to the Ecofact brand colour.
+- `data-color` – button and header colour. Defaults to ECOFACT dark teal (#3D7881); only set it to override.
 - `data-privacy-url` – link shown under the chat. Use your real privacy-policy address.
 - `data-position="left"` – put the bubble bottom-left instead.
 
