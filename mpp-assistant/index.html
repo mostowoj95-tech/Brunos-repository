@@ -4,83 +4,98 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>MPP client assistant</title>
-<meta name="claude:search" content="A client relationship chatbot for the Monitoring Peer Policies (MPP) programme. Clients chat to ask questions or request access; the team console tracks enquiries, a user register with onboarding steps, and an editable FAQ and example replies the bot learns from. Navy page with a chat window and tabbed admin console, like a help desk.">
+<meta name="claude:search" content="ECOFACT's Monitoring Peer Policies (MPP) client assistant. Clients chat to ask about the programme or request access for colleagues; the MPP team sees enquiries, a user register with onboarding steps, and an editable FAQ, notes and example replies. White ECOFACT-branded page in Lato with teal accents, a chat window and a tabbed team console, like a help desk.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Red+Hat+Display:wght@600;800&family=Red+Hat+Text:wght@400;500;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Lato:ital,wght@0,300;0,400;0,700;1,300&display=swap" rel="stylesheet">
 <style>
-:root{color-scheme:light dark;--bg:#0b1433;--panel:light-dark(#ffffff,#121d45);--ink:light-dark(#101418,#eef1fb);--soft:light-dark(#5b6274,#a9b2d4);--line:light-dark(#dfe3ee,#26336a);--fill:light-dark(#f3f5fa,#18245a);--blue:#3b4fd8;--teal:#4fc1c6;--yel:#f7e463;--red:#e8452c;--onbg:#eef1fb}
+/* ECOFACT brand: Lato, black on white, teal #53A1AB accents, greys, pale panels */
+:root{color-scheme:light dark;
+--bg:light-dark(#ffffff,#111617);--ink:light-dark(#000000,#eef2f2);--soft:light-dark(#6b6b6b,#a9b4b6);--faint:light-dark(#adadad,#6f7a7c);
+--line:light-dark(#e8e8e8,#2a3335);--grey:light-dark(#f2f2f2,#1b2224);--pale:light-dark(#eef6f7,#16282b);--pale2:light-dark(#ddecee,#1d3337);
+--teal:#53a1ab;--deep:light-dark(#3d7881,#6fb6bf);--btn:#3d7881;--btnink:#ffffff}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
-body{margin:0;background:var(--bg);color:var(--onbg);font:16px/1.55 "Red Hat Text",system-ui,sans-serif;overflow-x:clip}
-h1,h2,h3{font-family:"Red Hat Display",system-ui,sans-serif;line-height:1.05;margin:0}
-h1{font-size:clamp(32px,5vw,48px);font-weight:800}
-h2{font-size:22px;font-weight:800}
-h3{font-size:17px;font-weight:600}
+body{margin:0;background:var(--bg);color:var(--ink);font:300 17px/1.55 Lato,"Segoe UI",system-ui,sans-serif;overflow-x:clip}
+b,strong{font-weight:700}
+h1,h2,h3{font-family:Lato,system-ui,sans-serif;font-weight:400;line-height:1.1;margin:0;color:var(--ink)}
+h1{font-size:clamp(34px,5vw,50px)}
+h2{font-size:24px}
+h3{font-size:18px;font-weight:700}
 button,input,textarea,select{font:inherit;font-size:16px}
-button{min-height:44px;padding:0 16px;border-radius:10px;border:0;background:var(--blue);color:#fff;font-weight:700;cursor:pointer}
-button.ghost{background:transparent;color:inherit;border:1px solid var(--line)}
+button{min-height:44px;padding:0 18px;border-radius:2px;border:0;background:var(--btn);color:var(--btnink);font-weight:400;cursor:pointer}
+button:hover{filter:brightness(1.08)}
+button.ghost{background:transparent;color:var(--deep);border:1px solid var(--teal)}
 button.small{min-height:36px;padding:0 12px;font-size:14px}
 button:disabled{opacity:.5;cursor:default}
-:focus-visible{outline:3px solid var(--yel);outline-offset:2px}
-input,textarea,select{width:100%;padding:10px 12px;border-radius:10px;border:1px solid var(--line);background:var(--panel);color:var(--ink)}
+:focus-visible{outline:2px solid var(--teal);outline-offset:2px}
+input,textarea,select{width:100%;padding:10px 12px;border-radius:2px;border:1px solid var(--line);background:var(--bg);color:var(--ink);font-weight:400}
 textarea{min-height:90px;resize:vertical}
-label{display:block;font-size:14px;color:var(--soft);margin:10px 0 4px}
-.wrap{max-width:1240px;margin:0 auto;padding:24px 16px 48px}
-header.top{display:flex;flex-wrap:wrap;gap:16px;align-items:end;justify-content:space-between;padding-bottom:20px}
-header.top p{margin:8px 0 0;color:#a9b2d4;max-width:60ch}
-.tabs{display:flex;gap:6px;flex-wrap:wrap}
-.tabs button{background:transparent;border:1px solid #26336a;color:var(--onbg)}
-.tabs button[aria-selected=true]{background:var(--teal);color:#0b1433;border-color:var(--teal)}
-.card{background:var(--panel);color:var(--ink);border-radius:18px;padding:20px}
-.grid{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:16px}
+label{display:block;font-size:14px;color:var(--soft);margin:10px 0 4px;font-weight:400}
+.wrap{max-width:1240px;margin:0 auto;padding:28px 20px 24px}
+.brand{display:flex;align-items:center;gap:14px;flex-wrap:wrap}
+.logo{width:180px;height:auto;color:var(--ink);display:block}
+.brand span{color:var(--teal);font-size:22px;font-weight:400;line-height:1}
+header.top{display:flex;flex-wrap:wrap;gap:20px;align-items:end;justify-content:space-between;padding:36px 0 22px;border-bottom:1px solid var(--line);margin-bottom:24px}
+header.top p{margin:10px 0 0;color:var(--soft);max-width:62ch}
+.tabs{display:flex;gap:2px;flex-wrap:wrap}
+.tabs button{background:transparent;color:var(--soft);border-radius:0;border-bottom:3px solid transparent;padding:0 14px}
+.tabs button[aria-selected=true]{color:var(--ink);border-bottom-color:var(--teal);font-weight:700}
+.card{background:var(--bg);color:var(--ink);border:1px solid var(--line);padding:22px}
+.grid{display:grid;grid-template-columns:minmax(0,1.55fr) minmax(0,1fr);gap:20px}
 @media(max-width:860px){.grid{grid-template-columns:minmax(0,1fr)}}
 #chat{display:flex;flex-direction:column;height:min(72vh,720px);padding:0;overflow:hidden}
-#log{flex:1;overflow-y:auto;padding:20px;display:flex;flex-direction:column;gap:12px}
-.msg{max-width:85%;padding:12px 14px;border-radius:14px;white-space:pre-wrap;overflow-wrap:anywhere}
-.msg.bot{background:var(--fill);align-self:flex-start;border-top-left-radius:4px}
-.msg.me{background:var(--blue);color:#fff;align-self:flex-end;border-top-right-radius:4px}
+#log{flex:1;overflow-y:auto;padding:22px;display:flex;flex-direction:column;gap:12px}
+.msg{max-width:85%;padding:12px 15px;white-space:pre-wrap;overflow-wrap:anywhere;font-weight:400}
+.msg.bot{background:var(--grey);align-self:flex-start;border-left:3px solid var(--teal)}
+.msg.me{background:var(--btn);color:#fff;align-self:flex-end}
 .msg.note{align-self:center;background:transparent;color:var(--soft);font-size:14px;text-align:center}
-.msg.ticket{background:color-mix(in srgb,var(--yel) 35%,var(--panel));align-self:flex-start;font-size:15px}
+.msg.ticket{background:var(--pale);align-self:flex-start;font-size:15px;border-left:3px solid var(--deep)}
 #composer{display:flex;gap:8px;padding:12px;border-top:1px solid var(--line)}
 #composer textarea{min-height:44px;height:44px}
-.chips{display:flex;flex-wrap:wrap;gap:8px;padding:0 20px 12px}
-.chips button{background:var(--fill);color:var(--ink);font-weight:500;font-size:14px;min-height:36px}
-.side h2{margin-bottom:8px}
-.side ol{padding-left:20px;margin:8px 0 0}
-.side li{margin:6px 0}
-.stat{display:flex;gap:12px;margin-top:16px}
-.stat div{flex:1;background:var(--fill);border-radius:12px;padding:12px}
-.stat b{display:block;font:800 32px/1 "Red Hat Display",sans-serif}
+.chips{display:flex;flex-wrap:wrap;gap:8px;padding:0 22px 12px}
+.chips button{background:var(--bg);color:var(--deep);border:1px solid var(--teal);font-size:14px;min-height:36px}
+.side{background:var(--pale);border-color:var(--pale)}
+.side h2{margin-bottom:12px}
+.side ul{list-style:none;padding:0;margin:0}
+.side li{position:relative;padding-left:30px;margin:12px 0;font-weight:400}
+.side li::before{content:"\2192";position:absolute;left:0;color:var(--teal);font-weight:700}
+.stat{display:flex;gap:12px;margin-top:18px}
+.stat div{flex:1;background:var(--bg);padding:12px 14px}
+.stat b{display:block;font:300 40px/1 Lato,sans-serif;color:var(--deep)}
 .stat span{font-size:14px;color:var(--soft)}
 .list{display:flex;flex-direction:column;gap:12px}
-.item{border:1px solid var(--line);border-radius:14px;padding:14px}
+.item{border:1px solid var(--line);padding:16px}
 .item .meta{font-size:14px;color:var(--soft);margin:4px 0 8px}
 .row{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
-.pill{display:inline-block;font-size:13px;font-weight:700;padding:2px 10px;border-radius:99px;background:var(--fill)}
-.pill.open{background:var(--yel);color:#0b1433}
-.pill.new{background:var(--red);color:#fff}
-.pill.done{background:var(--teal);color:#0b1433}
+.pill{display:inline-block;font-size:13px;font-weight:700;padding:2px 10px;background:var(--grey);color:var(--soft)}
+.pill.open{background:var(--pale2);color:var(--deep)}
+.pill.new{background:var(--btn);color:#fff}
+.pill.done{background:var(--grey);color:var(--soft)}
 .steps{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:8px;margin:10px 0}
-.steps label{display:flex;gap:8px;align-items:center;margin:0;padding:8px 10px;border-radius:10px;background:var(--fill);color:var(--ink);font-size:15px;min-height:44px;cursor:pointer}
-.steps input{width:20px;height:20px}
-.bar{height:8px;border-radius:9px;background:var(--fill);overflow:hidden;margin-top:6px}
+.steps label{display:flex;gap:8px;align-items:center;margin:0;padding:8px 10px;background:var(--grey);color:var(--ink);font-size:15px;min-height:44px;cursor:pointer}
+.steps input{width:20px;height:20px;accent-color:var(--btn)}
+.bar{height:6px;background:var(--grey);overflow:hidden;margin-top:6px}
 .bar i{display:block;height:100%;background:var(--teal)}
-.split{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:16px}
+.split{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:20px}
 @media(max-width:760px){.split{grid-template-columns:minmax(0,1fr)}}
 .hint{font-size:14px;color:var(--soft)}
 .toolbar{display:flex;flex-wrap:wrap;gap:8px;justify-content:space-between;align-items:center;margin-bottom:14px}
 .toolbar input,.toolbar select{width:auto;flex:1 1 180px}
+footer.foot{max-width:1240px;margin:28px auto 0;padding:16px 20px 28px;display:flex;flex-wrap:wrap;gap:8px 28px;justify-content:space-between;font-size:13px;color:var(--soft)}
+footer.foot div{border-left:2px solid var(--teal);padding-left:12px;line-height:1.6}
+footer.foot .tag{letter-spacing:.3em;color:var(--faint);align-self:end;border:0}
 [hidden]{display:none!important}
-#toast{position:fixed;left:50%;bottom:20px;transform:translateX(-50%);background:var(--yel);color:#0b1433;padding:10px 16px;border-radius:10px;font-weight:700}
+#toast{position:fixed;left:50%;bottom:20px;transform:translateX(-50%);background:var(--btn);color:#fff;padding:10px 16px;font-weight:700}
 @media(prefers-reduced-motion:no-preference){.msg{animation:in .2s ease-out}@keyframes in{from{opacity:0;transform:translateY(4px)}}}
 </style>
 </head>
 <body>
 <div class="wrap">
+  <div class="brand"><svg class="logo" xmlns="http://www.w3.org/2000/svg" viewBox="7984 14469 5021 771" role="img" aria-label="ECOFACT"><path fill="currentColor" d="M 8349,14490 L 8349,14490 C 8349,14500 8349,14521 8349,14532 8349,14553 8349,14563 8349,14584 8297,14573 8224,14563 8130,14563 8130,14803 8130,14803 8130,14803 8224,14803 8224,14803 8224,14803 8276,14803 8307,14792 8349,14792 8349,14803 8338,14823 8338,14834 8338,14855 8349,14865 8349,14886 8307,14875 8276,14875 8224,14875 8130,14875 8130,14875 8130,14875 8130,15146 8130,15146 8130,15146 8224,15146 8297,15136 8349,15125 8349,15146 8349,15157 8349,15178 8349,15188 8349,15209 8349,15219 7984,15219 7984,15219 7984,15219 7984,14490 7984,14490 7984,14490 L 8349,14490 Z M 9099,15105 L 9099,15105 C 9078,15198 9078,15198 9078,15198 9015,15230 8953,15240 8890,15240 8682,15240 8526,15094 8526,14875 8526,14605 8703,14469 8911,14469 8974,14469 9047,14490 9109,14521 9099,14563 9088,14594 9078,14636 9067,14636 9067,14636 9067,14636 9036,14573 8974,14542 8911,14542 8744,14542 8682,14709 8682,14865 8682,15042 8765,15178 8911,15178 8974,15178 9047,15146 9088,15094 L 9099,15105 Z M 9953,14855 L 9953,14855 C 9953,14688 9869,14469 9599,14469 9359,14469 9224,14646 9224,14855 9224,15105 9359,15240 9578,15240 9807,15240 9953,15063 9953,14855 Z M 9588,14542 L 9588,14542 C 9734,14542 9797,14698 9797,14834 9797,15011 9724,15178 9578,15178 9432,15178 9380,15032 9380,14886 9380,14646 9463,14542 9588,14542 Z M 10744,15230 L 10744,15230 C 10713,15219 10692,15219 10672,15219 10640,15219 10619,15219 10599,15230 10599,14490 10599,14490 10599,14490 10963,14490 10963,14490 10963,14490 10963,14500 10963,14521 10963,14532 10963,14553 10963,14563 10963,14584 10901,14573 10838,14563 10744,14563 10744,14803 10744,14803 10744,14803 10838,14803 10838,14803 10838,14803 10880,14803 10922,14792 10963,14792 10953,14803 10953,14823 10953,14834 10953,14855 10953,14865 10963,14886 10922,14875 10880,14875 10838,14875 10744,14875 10744,14875 10744,14875 L 10744,15230 Z M 11453,15000 L 11453,15000 C 11484,15073 11505,15146 11526,15230 11547,15219 11578,15219 11609,15219 11630,15219 11661,15219 11692,15230 11422,14480 11422,14480 11422,14480 11411,14480 11401,14480 11380,14480 11369,14480 11359,14480 11349,14480 11067,15219 11067,15219 11067,15219 11088,15219 11099,15219 11119,15219 11130,15219 11151,15219 11161,15219 11182,15146 11203,15084 11234,15000 L 11453,15000 Z M 11255,14938 L 11255,14938 C 11349,14688 11349,14688 11349,14688 11432,14938 11432,14938 11432,14938 L 11255,14938 Z M 12369,15105 L 12369,15105 C 12349,15198 12349,15198 12349,15198 12286,15230 12224,15240 12151,15240 11953,15240 11797,15094 11797,14875 11797,14605 11963,14469 12172,14469 12234,14469 12317,14490 12369,14521 12359,14563 12359,14594 12349,14636 12338,14636 12338,14636 12338,14636 12297,14573 12234,14542 12172,14542 12015,14542 11953,14709 11953,14865 11953,15042 12036,15178 12182,15178 12244,15178 12307,15146 12349,15094 L 12369,15105 Z M 12828,15230 L 12828,15230 C 12807,15219 12786,15219 12755,15219 12734,15219 12713,15219 12692,15230 12692,14563 12692,14563 12692,14563 12619,14563 12557,14573 12505,14584 12515,14563 12515,14553 12515,14532 12515,14521 12515,14500 12505,14490 13005,14490 13005,14490 13005,14490 13005,14500 13005,14521 13005,14532 13005,14553 13005,14563 13005,14584 12942,14573 12890,14563 12828,14563 L 12828,15230 Z M 10140,14657 L 10140,14657 C 10140,14594 10182,14542 10244,14542 10307,14542 10359,14594 10359,14657 10359,14719 10307,14771 10244,14771 10182,14771 10140,14719 10140,14657 Z M 10140,15042 L 10140,15042 C 10140,14980 10182,14928 10244,14928 10307,14928 10359,14980 10359,15042 10359,15115 10307,15167 10244,15157 10182,15157 10140,15105 10140,15042 Z"/></svg><span>Monitoring Peer Policies</span></div>
   <header class="top">
     <div>
       <h1>MPP client assistant</h1>
-      <p>Questions about Monitoring Peer Policies, access for new colleagues, webinars and deliverables. Anything the assistant can't settle goes straight to the Ecofact MPP team.</p>
+      <p>Questions about Monitoring Peer Policies, access for new colleagues, the monthly calls and the analyses. Anything the assistant can't settle goes straight to the ECOFACT MPP team.</p>
     </div>
     <nav class="tabs" role="tablist" id="tabs">
       <button role="tab" data-v="chat" aria-selected="true">Chat</button>
@@ -101,11 +116,11 @@ header.top p{margin:8px 0 0;color:#a9b2d4;max-width:60ch}
     </div>
     <aside class="card side">
       <h2>What I can help with</h2>
-      <ol>
-        <li>Explain MPP: the peer set, sectors, the monthly webinar and how deliverables arrive.</li>
+      <ul>
+        <li>Explain MPP: the 20 banks, the topics, the monthly calls and the ECOFACT Exchange Platform.</li>
         <li>Set up access for a new colleague: I'll collect the details and pass them to the team.</li>
         <li>Log any other request or issue, with a reference number, for the team to follow up.</li>
-      </ol>
+      </ul>
       <p class="hint">Answers come from the MPP knowledge base the team maintains. If something isn't covered, I'll say so rather than guess.</p>
       <div class="stat" id="teamStat" hidden>
         <div><b id="sOpen">0</b><span>open enquiries</span></div>
@@ -157,11 +172,16 @@ header.top p{margin:8px 0 0;color:#a9b2d4;max-width:60ch}
     </div>
     <div class="card" style="margin-top:16px">
       <div class="toolbar"><h2>Programme notes &amp; contacts</h2><button class="small" id="saveNotes">Save notes</button></div>
-      <p class="hint">Free text the assistant always reads: team contact address, webinar slot, access systems, anything else clients often need.</p>
+      <p class="hint">Free text the assistant always reads: team contact address, call schedule, access process, anything else clients often need.</p>
       <textarea id="notes" style="min-height:160px"></textarea>
     </div>
   </section>
 </div>
+<footer class="foot">
+  <div>ECOFACT AG<br>Birmensdorferstrasse 67<br>8004 Zurich / Switzerland</div>
+  <div>T +41 58 520 20 00<br>E exchange@ecofact.com<br>W ecofact.com</div>
+  <div class="tag">MONITORING PEER POLICIES</div>
+</footer>
 <div id="toast" hidden></div>
 
 <script>
@@ -186,7 +206,7 @@ $('#tabs').addEventListener('click',e=>{const b=e.target.closest('button');if(b)
 
 /* ---------- chat ---------- */
 function bubble(cls,text){const d=document.createElement('div');d.className='msg '+cls;d.textContent=text;$('#log').append(d);$('#log').scrollTop=1e9;return d}
-const starters=['What is MPP and which banks are covered?','I need access for a new colleague','When is the next webinar?','I can\'t find this month\'s materials'];
+const starters=['What is MPP and which banks are covered?','I need access for a new colleague','When is the next monthly call?','I can\'t find this month\'s materials'];
 $('#chips').innerHTML=starters.map(s=>`<button type="button">${esc(s)}</button>`).join('');
 $('#chips').addEventListener('click',e=>{const b=e.target.closest('button');if(b){$('#q').value=b.textContent;ask()}});
 bubble('bot','Hello. I\'m the MPP assistant. Ask me about the programme, or tell me who needs access and I\'ll get them set up.');
@@ -195,7 +215,7 @@ function knowledge(){
   const f=faq.map(x=>`Q: ${x.q}\nA: ${x.a}`).join('\n\n')||'(no FAQ entries yet)';
   const ex=examples.slice(0,15).map(x=>`Client: ${x.q}\nTeam reply: ${x.a}`).join('\n\n')||'(none yet)';
   return `PROGRAMME BACKGROUND
-Monitoring Peer Policies (MPP) is Ecofact's service that tracks the sustainability, climate and sector-policy positioning of a defined peer set of 20 banks, turns their published disclosures into structured, comparable intelligence, and presents it in a monthly MPP webinar. Work runs continuously (report monitoring), per publication (framework extraction by sector, then year-on-year change detection classed as new commitment / strengthened / weakened / dropped), and monthly (deep-dive and news scan, webinar deck, webinar). Sectors include climate/nature/water, infrastructure, transportation, defence and ESR due diligence. Default language English, German where needed.
+Monitoring Peer Policies (MPP) is ECOFACT's service that tracks the sustainability, climate and sector-policy positioning of a defined peer set of 20 banks, turns their published disclosures into structured, comparable intelligence, and discusses it in monthly online calls with the MPP network. Work runs continuously (report monitoring), per publication (framework extraction by sector, then year-on-year change detection classed as new commitment / strengthened / weakened / dropped), and monthly (deep-dive and news scan, webinar deck, webinar). Sectors include climate/nature/water, infrastructure, transportation, defence and ESR due diligence. Default language English, German where needed.
 
 TEAM NOTES
 ${notes||'(none)'}
@@ -206,7 +226,7 @@ ${f}
 EXAMPLE REPLIES FROM THE TEAM
 ${ex}`;
 }
-const SYS=()=>`You are the MPP client assistant for Ecofact, answering clients of the Monitoring Peer Policies programme in a chat window.
+const SYS=()=>`You are the MPP client assistant for ECOFACT, answering clients of the Monitoring Peer Policies programme in a chat window.
 Rules:
 - Answer only from the knowledge below. If the answer is not there, say you'll pass it to the MPP team and call log_enquiry with needs_team=true. Never invent dates, prices, names, links or commitments.
 - Requests needing a person (complaints, contract or pricing questions, missing deliverables, access problems, anything sensitive): call log_enquiry with needs_team=true.
@@ -218,7 +238,7 @@ Rules:
 ${knowledge()}`;
 
 const tools=[
-  {name:'request_access',description:'Register a new MPP user so the team can grant access, send the welcome email and add webinar invites.',
+  {name:'request_access',description:'Register a new MPP user so the team can grant access, send the welcome email and add them to the monthly call invitations.',
    inputSchema:{type:'object',properties:{name:{type:'string'},org:{type:'string'},email:{type:'string'},role:{type:'string'},notes:{type:'string'}},required:['name','org','email']},
    execute:async i=>saveRecord('users',{name:i.name,org:i.org,email:i.email,role:i.role||'',notes:i.notes||'',source:'chat',steps:{recorded:true,access:false,welcome:false,webinar:false}},'New user request',`${i.name} (${i.org}, ${i.email}${i.role?', '+i.role:''})`)},
   {name:'log_enquiry',description:'Log the client enquiry for the team.',
@@ -235,7 +255,7 @@ async function saveRecord(col,data,label,line){
     if(label)ticket(`${label} · ${id}\n${line}`);
     return {saved:true,reference:id};
   }catch{
-    if(label){const t=ticket(`${label} · ${id}\n${line}\n\nThis page couldn't save it for you. Please send the text below to your Ecofact MPP contact by email.`);
+    if(label){const t=ticket(`${label} · ${id}\n${line}\n\nThis page couldn't save it for you. Please send the text below to your ECOFACT MPP contact (exchange@ecofact.com) by email.`);
       const b=document.createElement('button');b.className='small';b.style.marginTop='8px';b.textContent='Copy request';
       b.onclick=()=>copy(`${label} (${id})\n${Object.entries(data).filter(([k,v])=>typeof v==='string'&&v).map(([k,v])=>k+': '+v).join('\n')}`);t.append(document.createElement('br'),b)}
     return {saved:false,reference:id,note:'Could not save. The client has been shown a copy button to email the request to the team.'};
@@ -246,7 +266,7 @@ function ticket(t){return bubble('ticket',t)}
 async function ask(){
   const q=$('#q').value.trim();if(!q||busy)return;
   $('#q').value='';$('#chips').hidden=true;bubble('me',q);convo.push({role:'user',content:q});
-  if(!sample){bubble('bot','The assistant isn\'t available in this view. Please contact your Ecofact MPP team directly.');return}
+  if(!sample){bubble('bot','The assistant isn\'t available in this view. Please contact the ECOFACT MPP team directly at exchange@ecofact.com.');return}
   busy=true;$('#send').disabled=true;const out=bubble('bot','Thinking…');
   try{
     const r=await sample([{role:'user',content:SYS()+'\n\n--- CONVERSATION ---'},{role:'assistant',content:'Understood.'},...convo],{tools,cache:false,onText:({text})=>{out.textContent=text||'Thinking…'}});
@@ -290,7 +310,7 @@ $('#enqList').addEventListener('click',async e=>{
   if(a==='draft'){
     if(!sample)return toast('Claude is not available here');
     b.disabled=true;ta.value='Drafting…';
-    try{const r=await sample(`Draft a short email reply from the Ecofact MPP team to this client enquiry. Use only facts from the knowledge below; where a fact is missing, leave a clearly marked gap like [confirm date]. Match the tone of the example replies. Plain text, with greeting and sign-off "The Ecofact MPP team".\n\n${knowledge()}\n\nENQUIRY (${x.client||'client'}): ${x.question}`,{cache:false,onText:({text})=>ta.value=text});ta.value=r.text}
+    try{const r=await sample(`Draft a short email reply from the ECOFACT MPP team to this client enquiry. Use only facts from the knowledge below; where a fact is missing, leave a clearly marked gap like [confirm date]. Match the tone of the example replies. Plain text, with greeting and sign-off "The ECOFACT MPP team".\n\n${knowledge()}\n\nENQUIRY (${x.client||'client'}): ${x.question}`,{cache:false,onText:({text})=>ta.value=text});ta.value=r.text}
     catch{ta.value=x.reply||'';toast('Could not draft a reply')}
     b.disabled=false;return;
   }
@@ -305,7 +325,7 @@ $('#enqList').addEventListener('click',async e=>{
 });
 
 /* ---------- team: users ---------- */
-const STEPS=[['recorded','Recorded'],['access','Access granted'],['welcome','Welcome email sent'],['webinar','Webinar invite sent']];
+const STEPS=[['recorded','Recorded'],['access','Access granted'],['welcome','Welcome email sent'],['webinar','Call invites sent']];
 function renderUsers(){
   const s=$('#userSearch').value.toLowerCase();
   const rows=users.filter(u=>!s||[u.name,u.org,u.email].join(' ').toLowerCase().includes(s));
@@ -343,7 +363,7 @@ $('#userList').addEventListener('click',async e=>{
   if(b.dataset.a==='del'){try{await db.collection('users').doc(id).delete();toast('Removed')}catch{toast('Could not remove')}return}
   if(!sample)return toast('Claude is not available here');
   ta.hidden=false;it.querySelector('[data-f=mailbar]').hidden=false;b.disabled=true;ta.value='Drafting…';
-  try{const r=await sample(`Write a welcome email from the Ecofact MPP team to a new user of the Monitoring Peer Policies programme. Include: subject line, a short intro to what MPP gives them, how they'll get access, the monthly webinar, and who to contact. Use only facts from the knowledge below; mark missing facts as [to confirm]. Plain text.\n\n${knowledge()}\n\nNEW USER: ${u.name}, ${u.role||'role not given'}, ${u.org}. Notes: ${u.notes||'none'}`,{cache:false,onText:({text})=>ta.value=text});ta.value=r.text}
+  try{const r=await sample(`Write a welcome email from the ECOFACT MPP team to a new user of the Monitoring Peer Policies programme. Include: subject line, a short intro to what MPP gives them, how they'll get access, the monthly webinar, and who to contact. Use only facts from the knowledge below; mark missing facts as [to confirm]. Plain text.\n\n${knowledge()}\n\nNEW USER: ${u.name}, ${u.role||'role not given'}, ${u.org}. Notes: ${u.notes||'none'}`,{cache:false,onText:({text})=>ta.value=text});ta.value=r.text}
   catch{ta.value='';toast('Could not draft the email')}
   b.disabled=false;
 });

@@ -70,7 +70,7 @@ Install the free **WPCode** plugin (or use your theme's header/footer scripts se
 
 ```html
 <script src="https://hummphrey.<your-account>.workers.dev/hummphrey.js" defer
-        data-color="#12355b"
+        data-color="#3d7881"
         data-privacy-url="https://www.ecofact.com/privacy-policy/"></script>
 ```
 

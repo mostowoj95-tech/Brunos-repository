@@ -39,7 +39,7 @@ function parseHistory(raw: unknown): ChatLine[] | null {
 }
 
 const FALLBACK_REPLY =
-  "Sorry, I can't answer right now. Please try again in a moment, or contact the Ecofact MPP team directly.";
+  "Sorry, I can't answer right now. Please try again in a moment, or contact the ECOFACT MPP team directly.";
 
 async function chat(req: Request, env: Env, headers: Record<string, string>): Promise<Response> {
   const ip = req.headers.get("cf-connecting-ip") ?? "unknown";

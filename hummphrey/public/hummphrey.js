@@ -2,7 +2,7 @@
  * HuMMphrey – MPP chat widget for ecofact.com
  * Embed:
  *   <script src="https://YOUR-WORKER/hummphrey.js" defer
- *           data-color="#12355b" data-privacy-url="https://www.ecofact.com/privacy-policy/"></script>
+ *           data-color="#3d7881" data-privacy-url="https://www.ecofact.com/privacy-policy/"></script>
  * Optional attributes: data-api (chat endpoint origin; defaults to this script's origin),
  *   data-open="true" (start opened), data-position="left".
  */
@@ -13,7 +13,7 @@
   const script = document.currentScript;
   const cfg = {
     api: (script && script.dataset.api) || (script ? new URL(script.src).origin : ""),
-    color: (script && script.dataset.color) || "#12355b",
+    color: (script && script.dataset.color) || "#3d7881",
     privacy: (script && script.dataset.privacyUrl) || "",
     open: script && script.dataset.open === "true",
     left: script && script.dataset.position === "left",
@@ -23,7 +23,7 @@
     ? {
         launcher: "Fragen zu MPP?",
         title: "HuMMphrey",
-        sub: "MPP-Assistent von Ecofact",
+        sub: "MPP-Assistent von ECOFACT",
         hello: "Hallo, ich bin HuMMphrey. Ich beantworte Fragen zu Monitoring Peer Policies, nehme Zugangsanfragen für neue Nutzer entgegen und leite alles Weitere an das MPP-Team weiter.",
         chips: ["Was ist MPP?", "Zugang für eine Kollegin / einen Kollegen", "Wann ist das nächste Webinar?", "Kontakt zum MPP-Team"],
         placeholder: "Ihre Frage…",
@@ -40,7 +40,7 @@
     : {
         launcher: "Questions about MPP?",
         title: "HuMMphrey",
-        sub: "Ecofact's MPP assistant",
+        sub: "ECOFACT's MPP assistant",
         hello: "Hello, I'm HuMMphrey. I can answer questions about Monitoring Peer Policies, take access requests for new users, and pass anything else to the MPP team.",
         chips: ["What is MPP?", "Set up access for a colleague", "When is the next webinar?", "Contact the MPP team"],
         placeholder: "Ask a question…",
@@ -68,35 +68,35 @@
 :host{all:initial}
 *{box-sizing:border-box;font-family:inherit}
 [hidden]{display:none!important}
-.w{--c:${/^#[0-9a-f]{3,8}$/i.test(cfg.color) ? cfg.color : "#12355b"};position:fixed;${cfg.left ? "left" : "right"}:20px;bottom:20px;z-index:2147483000;font:15px/1.5 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;color:#14181f}
-.launch{display:flex;align-items:center;gap:10px;border:0;border-radius:999px;background:var(--c);color:#fff;padding:12px 18px 12px 12px;font-weight:600;font-size:15px;cursor:pointer;box-shadow:0 8px 24px rgba(0,0,0,.22)}
+.w{--c:${/^#[0-9a-f]{3,8}$/i.test(cfg.color) ? cfg.color : "#3d7881"};position:fixed;${cfg.left ? "left" : "right"}:20px;bottom:20px;z-index:2147483000;font:300 15px/1.55 Lato,"Helvetica Neue",Arial,sans-serif;color:#000}
+.launch{display:flex;align-items:center;gap:10px;border:0;border-radius:2px;background:var(--c);color:#fff;padding:10px 18px 10px 10px;font-weight:400;font-size:15px;letter-spacing:.02em;cursor:pointer;box-shadow:0 6px 18px rgba(0,0,0,.18)}
 .launch svg{width:28px;height:28px;flex:none}
-.panel{position:absolute;${cfg.left ? "left" : "right"}:0;bottom:0;width:380px;height:min(620px,calc(100vh - 40px));background:#fff;border-radius:18px;box-shadow:0 16px 48px rgba(0,0,0,.28);display:flex;flex-direction:column;overflow:hidden}
+.panel{position:absolute;${cfg.left ? "left" : "right"}:0;bottom:0;width:380px;height:min(620px,calc(100vh - 40px));background:#fff;border-radius:2px;border-top:4px solid #53a1ab;box-shadow:0 12px 36px rgba(0,0,0,.22);display:flex;flex-direction:column;overflow:hidden}
 .panel[hidden],.launch[hidden]{display:none}
 header{background:var(--c);color:#fff;padding:14px 12px 14px 16px;display:flex;align-items:center;gap:10px}
 header svg{width:36px;height:36px;flex:none}
-header b{display:block;font-size:17px}
-header small{opacity:.85;font-size:13px}
+header b{display:block;font-size:18px;font-weight:400;letter-spacing:.01em}
+header small{opacity:.9;font-size:13px;font-weight:300}
 header .sp{flex:1}
-.ib{background:transparent;border:0;color:#fff;width:40px;height:40px;border-radius:10px;cursor:pointer;font-size:20px;line-height:1}
+.ib{background:transparent;border:0;color:#fff;width:40px;height:40px;border-radius:2px;cursor:pointer;font-size:20px;line-height:1}
 .ib:hover{background:rgba(255,255,255,.15)}
-.log{flex:1;overflow-y:auto;padding:16px;display:flex;flex-direction:column;gap:10px;background:#f5f7fa}
-.m{max-width:86%;padding:10px 13px;border-radius:14px;white-space:pre-wrap;overflow-wrap:anywhere}
-.m.a{background:#fff;border:1px solid #e3e7ee;align-self:flex-start;border-top-left-radius:4px}
-.m.u{background:var(--c);color:#fff;align-self:flex-end;border-top-right-radius:4px}
-.m.t{align-self:flex-start;background:#eaf6ef;border:1px solid #bfe3cc;font-size:14px}
+.log{flex:1;overflow-y:auto;padding:16px;display:flex;flex-direction:column;gap:10px;background:#fff}
+.m{max-width:86%;padding:10px 13px;border-radius:2px;white-space:pre-wrap;overflow-wrap:anywhere}
+.m.a{background:#f2f2f2;border-left:3px solid #53a1ab;align-self:flex-start}
+.m.u{background:var(--c);color:#fff;align-self:flex-end;font-weight:400}
+.m.t{align-self:flex-start;background:#eef6f7;border:1px solid #98c6cd;font-size:14px}
 .m.e{align-self:center;color:#a33;font-size:14px;background:none}
-.typing{color:#5b6274;font-size:14px;padding:0 16px 6px;background:#f5f7fa}
-.chips{display:flex;flex-wrap:wrap;gap:6px;padding:0 16px 10px;background:#f5f7fa}
-.chips button{border:1px solid #cfd6e2;background:#fff;color:#14181f;border-radius:999px;padding:7px 12px;font-size:14px;cursor:pointer}
-.chips button:hover{border-color:var(--c)}
-form{display:flex;gap:8px;padding:10px;border-top:1px solid #e3e7ee;background:#fff}
-textarea{flex:1;resize:none;border:1px solid #cfd6e2;border-radius:12px;padding:10px 12px;font-size:16px;height:44px;max-height:120px;color:#14181f;background:#fff}
-.send{border:0;border-radius:12px;background:var(--c);color:#fff;font-weight:600;padding:0 16px;min-height:44px;cursor:pointer}
+.typing{color:#777;font-size:14px;padding:0 16px 6px;background:#fff}
+.chips{display:flex;flex-wrap:wrap;gap:6px;padding:0 16px 10px;background:#fff}
+.chips button{border:1px solid #53a1ab;background:#fff;color:#3d7881;border-radius:2px;font-weight:400;padding:7px 12px;font-size:14px;cursor:pointer}
+.chips button:hover{background:#eef6f7}
+form{display:flex;gap:8px;padding:10px;border-top:1px solid #e8e8e8;background:#fff}
+textarea{flex:1;resize:none;border:1px solid #adadad;border-radius:2px;padding:10px 12px;font-size:16px;font-weight:300;height:44px;max-height:120px;color:#000;background:#fff}
+.send{border:0;border-radius:2px;background:var(--c);color:#fff;font-weight:400;padding:0 16px;min-height:44px;cursor:pointer}
 .send:disabled{opacity:.5;cursor:default}
-.note{font-size:12px;color:#5b6274;padding:0 12px 10px;background:#fff}
+.note{font-size:12px;color:#808080;padding:0 12px 10px;background:#fff}
 .note a{color:inherit}
-:focus-visible{outline:3px solid #f2b705;outline-offset:2px}
+:focus-visible{outline:3px solid #53a1ab;outline-offset:2px}
 @media (max-width:480px){.w{right:12px;left:auto;bottom:12px}.panel{position:fixed;inset:0;width:auto;height:auto;border-radius:0}}
 </style>
 <div class="w">
@@ -115,7 +115,7 @@ textarea{flex:1;resize:none;border:1px solid #cfd6e2;border-radius:12px;padding:
 
   function icon() {
     // Speech bubble with two "M"s for Monitoring Peer Policies
-    return `<svg viewBox="0 0 40 40" aria-hidden="true"><circle cx="20" cy="20" r="20" fill="#fff" opacity=".18"/><path d="M9 12h22a3 3 0 0 1 3 3v10a3 3 0 0 1-3 3H18l-6 5v-5h-3a3 3 0 0 1-3-3V15a3 3 0 0 1 3-3z" fill="#fff"/><path d="M11 24v-8l3 4 3-4v8M19 24v-8l3 4 3-4v8" fill="none" stroke="#1d2a3a" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"/><circle cx="29" cy="20" r="1.6" fill="#1d2a3a"/></svg>`;
+    return `<svg viewBox="0 0 40 40" aria-hidden="true"><circle cx="20" cy="20" r="20" fill="#fff" opacity=".18"/><path d="M9 12h22a3 3 0 0 1 3 3v10a3 3 0 0 1-3 3H18l-6 5v-5h-3a3 3 0 0 1-3-3V15a3 3 0 0 1 3-3z" fill="#fff"/><path d="M11 24v-8l3 4 3-4v8M19 24v-8l3 4 3-4v8" fill="none" stroke="#3d7881" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"/><circle cx="29" cy="20" r="1.6" fill="#3d7881"/></svg>`;
   }
 
   const $ = (s) => root.querySelector(s);
